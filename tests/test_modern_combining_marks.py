@@ -13,6 +13,10 @@ def modern(text, **kwargs):
 class ModernCombiningMarkTests(unittest.TestCase):
     """Issue #214: combining marks and joiners must not split Unicode words."""
 
+    def test_empty_regex_forms_use_the_default_filter(self):
+        for pattern in ('', re.compile('')):
+            self.assertEqual(modern('hello world', regex_pattern=pattern), 'hello-world')
+
     def test_scripts_with_combining_marks_stay_whole(self):
         cases = (
             ('नमस्ते दुनिया', 'नमस्ते-दुनिया'),  # Hindi
